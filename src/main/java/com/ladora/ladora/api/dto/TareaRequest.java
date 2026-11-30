@@ -1,10 +1,13 @@
 package com.ladora.ladora.api.dto;
 
+import com.ladora.ladora.api.model.Etiqueta;
 import com.ladora.ladora.api.model.Tarea;
 import com.ladora.ladora.api.model.enums.Estado;
 import com.ladora.ladora.api.model.enums.Prioridad;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TareaRequest {
     private String nombre;
@@ -14,6 +17,7 @@ public class TareaRequest {
     private LocalDate fechaLimite;
     private Prioridad prioridad;
     private Long proyectoId;
+    private List<EtiquetaRequest> etiquetas;
 
     public TareaRequest() {
     }
@@ -28,7 +32,7 @@ public class TareaRequest {
         this.proyectoId = proyectoId;
     }
 
-    public Tarea toEntity(){
+    public Tarea toEntity() {
         Tarea tarea = new Tarea();
         tarea.setNombre(this.nombre);
         tarea.setDescripcion(this.descripcion);
@@ -36,9 +40,20 @@ public class TareaRequest {
         tarea.setAsignadoA(this.asignadoA);
         tarea.setFechaLimite(this.fechaLimite);
         tarea.setPrioridad(this.prioridad);
+        if (etiquetas != null) {
+            List<Etiqueta> listaEtiquetas = new ArrayList<>();
+            for (EtiquetaRequest etiquetaRequest : etiquetas) {
+                Etiqueta etiqueta = new Etiqueta();
+                etiqueta.setNombre(etiquetaRequest.getNombre());
+                etiqueta.setColor(etiquetaRequest.getColor());
+                etiqueta.setTarea(tarea);
+                listaEtiquetas.add(etiqueta);
+            }
+            tarea.setEtiquetas(listaEtiquetas);
+
+        }
         return tarea;
     }
-
     public String getNombre() {
         return nombre;
     }
@@ -93,5 +108,13 @@ public class TareaRequest {
 
     public void setProyectoId(Long proyectoId) {
         this.proyectoId = proyectoId;
+    }
+
+    public List<EtiquetaRequest> getEtiquetas() {
+        return etiquetas;
+    }
+
+    public void setEtiquetas(List<EtiquetaRequest> etiquetas) {
+        this.etiquetas = etiquetas;
     }
 }

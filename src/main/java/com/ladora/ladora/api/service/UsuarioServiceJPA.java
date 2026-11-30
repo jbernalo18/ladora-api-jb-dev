@@ -4,9 +4,11 @@ import com.ladora.ladora.api.exception.HandleNotFound;
 import com.ladora.ladora.api.model.Usuario;
 import com.ladora.ladora.api.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class UsuarioServiceJPA implements UsuarioService{
     private final UsuarioRepository usuarioRepository;
 
@@ -28,7 +30,8 @@ public class UsuarioServiceJPA implements UsuarioService{
 
     @Override
     public Usuario save(Usuario usuario) {
-        return null;
+        return usuarioRepository.save(usuario);
+
     }
 
     @Override

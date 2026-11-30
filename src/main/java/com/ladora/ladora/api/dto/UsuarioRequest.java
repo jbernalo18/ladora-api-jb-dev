@@ -11,7 +11,7 @@ public class UsuarioRequest {
     public UsuarioRequest() {
     }
 
-    public UsuarioRequest(String nombre, String correo, String contrasenia, Long proyectoId) {
+    public UsuarioRequest(String nombre, String correo, String contrasenia) {
         this.nombre = nombre;
         this.correo = correo;
         this.contrasenia = contrasenia;

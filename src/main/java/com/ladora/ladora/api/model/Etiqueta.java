@@ -13,6 +13,9 @@ public class Etiqueta {
     @Column(nullable = false)
     private String nombre;
 
+    @Column(nullable = false)
+    private String color;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="tarea_id", nullable = false)
     private Tarea tarea;
@@ -20,9 +23,10 @@ public class Etiqueta {
     public Etiqueta() {
     }
 
-    public Etiqueta(Long id, String nombre, Tarea tarea) {
+    public Etiqueta(Long id, String nombre,String color, Tarea tarea) {
         this.id = id;
         this.nombre = nombre;
+        this.color = color;
         this.tarea = tarea;
     }
 
@@ -48,5 +52,13 @@ public class Etiqueta {
 
     public void setTarea(Tarea tarea) {
         this.tarea = tarea;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
     }
 }

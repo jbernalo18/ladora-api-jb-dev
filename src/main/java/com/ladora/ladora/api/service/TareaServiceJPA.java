@@ -1,6 +1,7 @@
 package com.ladora.ladora.api.service;
 
 import com.ladora.ladora.api.exception.HandleNotFound;
+import com.ladora.ladora.api.model.Etiqueta;
 import com.ladora.ladora.api.model.Proyecto;
 import com.ladora.ladora.api.model.Tarea;
 import com.ladora.ladora.api.repository.TareaRepository;
@@ -61,6 +62,13 @@ public class TareaServiceJPA implements TareaService {
         if(tarea.getPrioridad()!=null){
         tareaExistente.setPrioridad(tarea.getPrioridad());}
 
+        if (tarea.getEtiquetas() != null) {
+            tareaExistente.getEtiquetas().clear();
+            for(Etiqueta etiqueta:tarea.getEtiquetas()){
+                etiqueta.setTarea(tareaExistente);
+                tareaExistente.getEtiquetas().add(etiqueta);
+            }
+        }
         return tareaRepository.save(tareaExistente) ;
     }
 
