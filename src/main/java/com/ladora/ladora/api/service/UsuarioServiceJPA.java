@@ -4,12 +4,16 @@ import com.ladora.ladora.api.exception.HandleNotFound;
 import com.ladora.ladora.api.model.Usuario;
 import com.ladora.ladora.api.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
-public class UsuarioServiceJPA implements UsuarioService{
+public class UsuarioServiceJPA implements UsuarioService {
     private final UsuarioRepository usuarioRepository;
 
     @Autowired
@@ -56,6 +60,9 @@ public class UsuarioServiceJPA implements UsuarioService{
 
     @Override
     public Usuario findByCorreo(String correo) {
-        return usuarioRepository.findByCorreo(correo);
+        return usuarioRepository.findByCorreoIgnoreCase(correo)
+                .orElseThrow(()->new HandleNotFound("Usuario no encontrado | correo: " + correo));
     }
+
+
 }

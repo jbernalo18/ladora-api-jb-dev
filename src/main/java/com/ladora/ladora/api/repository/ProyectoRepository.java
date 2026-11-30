@@ -9,5 +9,7 @@ import java.util.List;
 @Repository
 public interface ProyectoRepository extends JpaRepository<Proyecto,Long> {
     List<Proyecto> findByNombreContaining(String nombre);
+    List<Proyecto> findByUsuario_Correo(String correo);
+
 
 }

@@ -15,13 +15,13 @@ public class Usuario {
     @Column(nullable = false)
     private String nombre;
 
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String correo;
 
     @Column(nullable = false)
     private String contrasenia;
 
-    @ManyToMany(mappedBy = "usuarios")
+    @OneToMany(mappedBy = "usuario")
     private List<Proyecto> proyectos = new ArrayList<>();
 
     public Usuario() {
@@ -72,5 +72,10 @@ public class Usuario {
 
     public void setProyectos(List<Proyecto> proyectos) {
         this.proyectos = proyectos;
+    }
+
+    public void agregarProyecto(Proyecto proyecto) {
+        proyectos.add(proyecto);
+        proyecto.setUsuario(this);
     }
 }

@@ -18,22 +18,18 @@ public class Proyecto {
     @OneToMany(mappedBy = "proyecto", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Tarea> tareas=new ArrayList<>();
 
-    @ManyToMany
-    @JoinTable(
-            name="usuario_proyecto",
-            joinColumns= @JoinColumn(name = "proyecto_id"),
-            inverseJoinColumns = @JoinColumn(name = "usuario_id")
-    )
-    private List<Usuario> usuarios=new ArrayList<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     public Proyecto() {
     }
 
-    public Proyecto(Long id, String nombre, List<Tarea> tareas, List<Usuario> usuarios) {
+    public Proyecto(Long id, String nombre, List<Tarea> tareas, Usuario usuario) {
         this.id = id;
         this.nombre = nombre;
         this.tareas = tareas;
-        this.usuarios = usuarios;
+        this.usuario = usuario;
     }
 
     public Long getId() {
@@ -60,11 +56,11 @@ public class Proyecto {
         this.tareas = tareas;
     }
 
-    public List<Usuario> getUsuarios() {
-        return usuarios;
+    public Usuario getUsuario() {
+        return usuario;
     }
 
-    public void setUsuarios(List<Usuario> usuarios) {
-        this.usuarios = usuarios;
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }

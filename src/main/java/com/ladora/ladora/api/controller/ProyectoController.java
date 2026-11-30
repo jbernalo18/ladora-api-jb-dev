@@ -1,6 +1,5 @@
 package com.ladora.ladora.api.controller;
 
-
 import com.ladora.ladora.api.dto.ProyectoRequest;
 import com.ladora.ladora.api.dto.ProyectoResponse;
 import com.ladora.ladora.api.model.Proyecto;
@@ -8,6 +7,7 @@ import com.ladora.ladora.api.service.ProyectoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,11 +24,11 @@ public class ProyectoController {
     }
 
     @GetMapping
-    public List<ProyectoResponse> getAllProjects(){
-    return proyectoService.findAll()
-            .stream()
-            .map(ProyectoResponse::fromEntity)
-            .collect(Collectors.toList());
+    public List<ProyectoResponse> getAllProjects(Authentication authentication) {
+        return proyectoService.findByUsuario(authentication.getName())
+                .stream()
+                .map(ProyectoResponse::fromEntity)
+                .collect(Collectors.toList());
     }
 
     @GetMapping("/{id}")
@@ -37,11 +37,12 @@ public class ProyectoController {
     }
 
     @PostMapping
-    public ResponseEntity<ProyectoResponse> save(@RequestBody ProyectoRequest proyectoRequest){
+    public ResponseEntity<ProyectoResponse> save(@RequestBody ProyectoRequest proyectoRequest, Authentication authentication) {
         Proyecto proyecto = proyectoRequest.toEntity();
-        ProyectoResponse proyectoResponse =  ProyectoResponse.fromEntity(proyectoService.save(proyecto));
-        return ResponseEntity.status(HttpStatus.CREATED).body(proyectoResponse);
+        Proyecto guardado = proyectoService.save(proyecto, authentication.getName());
+        return ResponseEntity.status(HttpStatus.CREATED).body(ProyectoResponse.fromEntity(guardado));
     }
+
     @PutMapping("/{id}")
     public ResponseEntity<ProyectoResponse> update(@PathVariable Long id, @RequestBody ProyectoRequest proyectoRequest) {
         Proyecto actualizado = proyectoService.update(id, proyectoRequest.toEntity());
@@ -62,8 +63,4 @@ public class ProyectoController {
                 .collect(Collectors.toList());
         return ResponseEntity.ok(proyectoResponse);
     }
-
-
-
-
 }

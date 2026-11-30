@@ -2,7 +2,9 @@ package com.ladora.ladora.api.service;
 
 import com.ladora.ladora.api.exception.HandleNotFound;
 import com.ladora.ladora.api.model.Proyecto;
+import com.ladora.ladora.api.model.Usuario;
 import com.ladora.ladora.api.repository.ProyectoRepository;
+import com.ladora.ladora.api.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,10 +13,13 @@ import java.util.List;
 @Service
 public class ProyectoServiceJPA implements ProyectoService{
     private final ProyectoRepository proyectoRepository;
+    private final UsuarioRepository usuarioRepository;
+
 
     @Autowired
-    public ProyectoServiceJPA(ProyectoRepository proyectoRepository) {
+    public ProyectoServiceJPA(ProyectoRepository proyectoRepository, UsuarioRepository usuarioRepository) {
         this.proyectoRepository = proyectoRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     @Override
@@ -29,9 +34,13 @@ public class ProyectoServiceJPA implements ProyectoService{
     }
 
     @Override
-    public Proyecto save(Proyecto proyecto) {
+    public Proyecto save(Proyecto proyecto, String correo) {
+        Usuario usuario = usuarioRepository.findByCorreoIgnoreCase(correo)
+                .orElseThrow(() -> new HandleNotFound("Usuario no encontrado | correo: " + correo));
+        proyecto.setUsuario(usuario);
         return proyectoRepository.save(proyecto);
     }
+
 
     @Override
     public Proyecto update(Long id, Proyecto proyecto) {
@@ -53,5 +62,10 @@ public class ProyectoServiceJPA implements ProyectoService{
     @Override
     public List<Proyecto> findByNombre(String nombre) {
         return proyectoRepository.findByNombreContaining(nombre);
+    }
+
+    @Override
+    public List<Proyecto> findByUsuario(String correo) {
+        return proyectoRepository.findByUsuario_Correo(correo);
     }
 }

@@ -8,9 +8,10 @@ import java.util.List;
 public interface ProyectoService {
     List<Proyecto> findAll();
     Proyecto findById(Long id);
-    Proyecto save(Proyecto proyecto);
+    Proyecto save(Proyecto proyecto,String correo);
     Proyecto update(Long id, Proyecto proyecto);
     void deleteById(Long id);
     List<Proyecto> findByNombre(String nombre);
+    List<Proyecto> findByUsuario(String correo);
 
 }
