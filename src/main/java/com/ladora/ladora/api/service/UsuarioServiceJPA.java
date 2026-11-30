@@ -44,7 +44,7 @@ public class UsuarioServiceJPA implements UsuarioService{
     @Override
     public void deleteById(Long id) {
     if(!usuarioRepository.existsById(id)){
-        throw new RuntimeException("Usuario no encontrado | id: " + id);
+            throw new RuntimeException("Usuario no encontrado | id: " + id);
 
      }
         usuarioRepository.deleteById(id);

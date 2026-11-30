@@ -1,5 +1,6 @@
 package com.ladora.ladora.api.service;
 
+import com.ladora.ladora.api.exception.HandleNotFound;
 import com.ladora.ladora.api.model.Proyecto;
 import com.ladora.ladora.api.repository.ProyectoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ public class ProyectoServiceJPA implements ProyectoService{
     @Override
     public Proyecto findById(Long id) {
         return proyectoRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Id de proyecto no encontrado | id: " + id));
+                .orElseThrow(()->new HandleNotFound("Id de proyecto no encontrado | id: " + id));
     }
 
     @Override
@@ -35,7 +36,7 @@ public class ProyectoServiceJPA implements ProyectoService{
     @Override
     public Proyecto update(Long id, Proyecto proyecto) {
     Proyecto proyectoActual = proyectoRepository.findById(id)
-            .orElseThrow(()->new RuntimeException("Proyecto no encontrado | id: " + id));
+            .orElseThrow(()->new HandleNotFound("Proyecto no encontrado | id: " + id));
     proyectoActual.setNombre(proyecto.getNombre());
     return proyectoRepository.save(proyectoActual);
 
@@ -44,7 +45,7 @@ public class ProyectoServiceJPA implements ProyectoService{
     @Override
     public void deleteById(Long id) {
     if(!proyectoRepository.existsById(id)){
-        throw new RuntimeException("Proyecto no encontrado | id: " + id);
+        throw new HandleNotFound("Proyecto no encontrado | id: " + id);
     }
     proyectoRepository.deleteById(id);
     }
