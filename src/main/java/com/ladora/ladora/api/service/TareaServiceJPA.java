@@ -1,17 +1,24 @@
 package com.ladora.ladora.api.service;
 
+import com.ladora.ladora.api.exception.HandleNotFound;
+import com.ladora.ladora.api.model.Proyecto;
 import com.ladora.ladora.api.model.Tarea;
 import com.ladora.ladora.api.repository.TareaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class TareaServiceJPA implements TareaService {
     private final TareaRepository tareaRepository;
+    private final ProyectoService proyectoService;
+
 
     @Autowired
-    public TareaServiceJPA(TareaRepository tareaRepository) {
+    public TareaServiceJPA(TareaRepository tareaRepository,ProyectoService proyectoService) {
         this.tareaRepository = tareaRepository;
+        this.proyectoService = proyectoService;
     }
 
     @Override
@@ -22,18 +29,20 @@ public class TareaServiceJPA implements TareaService {
     @Override
     public Tarea findById(Long id) {
         return tareaRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Id de tarea no encontrado | id: " + id));
+                .orElseThrow(()->new HandleNotFound("Id de tarea no encontrado | id: " + id));
     }
 
     @Override
-    public Tarea save(Tarea tarea) {
+    public Tarea save(Tarea tarea,Long proyectoId) {
+        Proyecto proyecto = proyectoService.findById(proyectoId);
+        tarea.setProyecto(proyecto);
         return tareaRepository.save(tarea);
     }
 
     @Override
     public Tarea update(Long id, Tarea tarea) {
         Tarea tareaExistente = tareaRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Id de tarea no encontrado | id: " + id));
+                .orElseThrow(()->new HandleNotFound("Id de tarea no encontrado | id: " + id));
         if(tarea.getNombre()!=null){
         tareaExistente.setNombre(tarea.getNombre());}
 
@@ -58,7 +67,7 @@ public class TareaServiceJPA implements TareaService {
     @Override
     public void deleteById(Long id) {
         if(!tareaRepository.existsById(id)){
-            throw new RuntimeException("Tarea no encontrada | id: " + id);
+            throw new HandleNotFound("Tarea no encontrada | id: " + id);
         }
         tareaRepository.deleteById(id);
     }

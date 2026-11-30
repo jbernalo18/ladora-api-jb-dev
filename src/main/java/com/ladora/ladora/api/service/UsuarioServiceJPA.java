@@ -1,5 +1,6 @@
 package com.ladora.ladora.api.service;
 
+import com.ladora.ladora.api.exception.HandleNotFound;
 import com.ladora.ladora.api.model.Usuario;
 import com.ladora.ladora.api.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ public class UsuarioServiceJPA implements UsuarioService{
     @Override
     public Usuario findById(Long id) {
         return usuarioRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Usuario no encontrado | id: " + id));
+                .orElseThrow(()->new HandleNotFound("Usuario no encontrado | id: " + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class UsuarioServiceJPA implements UsuarioService{
     @Override
     public Usuario update(Long id, Usuario usuario) {
         Usuario usuarioActual= usuarioRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Usuario no encontrado | id: " + id));
+                .orElseThrow(()->new HandleNotFound("Usuario no encontrado | id: " + id));
 
         usuarioActual.setNombre(usuario.getNombre());
         usuarioActual.setCorreo(usuario.getCorreo());
@@ -44,7 +45,7 @@ public class UsuarioServiceJPA implements UsuarioService{
     @Override
     public void deleteById(Long id) {
     if(!usuarioRepository.existsById(id)){
-            throw new RuntimeException("Usuario no encontrado | id: " + id);
+            throw new HandleNotFound("Usuario no encontrado | id: " + id);
 
      }
         usuarioRepository.deleteById(id);
