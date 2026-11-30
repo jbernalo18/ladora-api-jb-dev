@@ -1,18 +1,28 @@
 package com.ladora.ladora.api.service;
 
 import com.ladora.ladora.api.model.Usuario;
+import com.ladora.ladora.api.repository.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
 public class UsuarioServiceJPA implements UsuarioService{
+    private final UsuarioRepository usuarioRepository;
+
+    @Autowired
+    public UsuarioServiceJPA(UsuarioRepository usuarioRepository) {
+        this.usuarioRepository = usuarioRepository;
+    }
+
     @Override
     public List<Usuario> findAll() {
-        return List.of();
+        return usuarioRepository.findAll();
     }
 
     @Override
     public Usuario findById(Long id) {
-        return null;
+        return usuarioRepository.findById(id)
+                .orElseThrow(()->new RuntimeException("Usuario no encontrado | id: " + id));
     }
 
     @Override
@@ -22,16 +32,26 @@ public class UsuarioServiceJPA implements UsuarioService{
 
     @Override
     public Usuario update(Long id, Usuario usuario) {
-        return null;
+        Usuario usuarioActual= usuarioRepository.findById(id)
+                .orElseThrow(()->new RuntimeException("Usuario no encontrado | id: " + id));
+
+        usuarioActual.setNombre(usuario.getNombre());
+        usuarioActual.setCorreo(usuario.getCorreo());
+        usuarioActual.setContrasenia(usuario.getContrasenia());
+        return usuarioRepository.save(usuarioActual);
     }
 
     @Override
     public void deleteById(Long id) {
+    if(!usuarioRepository.existsById(id)){
+        throw new RuntimeException("Usuario no encontrado | id: " + id);
 
+     }
+        usuarioRepository.deleteById(id);
     }
 
     @Override
     public Usuario findByCorreo(String correo) {
-        return null;
+        return usuarioRepository.findByCorreo(correo);
     }
 }

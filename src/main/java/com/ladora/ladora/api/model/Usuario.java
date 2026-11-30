@@ -1,10 +1,11 @@
 package com.ladora.ladora.api.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
 public class Usuario {
 
     @Id
@@ -19,6 +20,9 @@ public class Usuario {
 
     @Column(nullable = false)
     private String contrasenia;
+
+    @ManyToMany(mappedBy = "usuarios")
+    private List<Proyecto> proyectos = new ArrayList<>();
 
     public Usuario() {
     }
@@ -60,5 +64,13 @@ public class Usuario {
 
     public void setContrasenia(String contrasenia) {
         this.contrasenia = contrasenia;
+    }
+
+    public List<Proyecto> getProyectos() {
+        return proyectos;
+    }
+
+    public void setProyectos(List<Proyecto> proyectos) {
+        this.proyectos = proyectos;
     }
 }
