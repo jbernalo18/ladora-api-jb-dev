@@ -63,9 +63,7 @@ public class AuthController {
             @RequestBody AuthRequestDTO authRequest) {
         String correo = authRequest.getCorreo().trim().toLowerCase();
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        correo,
-                        authRequest.getContrasenia()));
+                new UsernamePasswordAuthenticationToken(correo, authRequest.getContrasenia()));
         UserDetails userDetails = userDetailsService.loadUserByUsername(correo);
         String token = jwtUtil.generateToken(userDetails);
         return ResponseEntity.ok(new AuthResponseDTO(token));

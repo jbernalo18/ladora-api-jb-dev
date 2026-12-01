@@ -35,7 +35,7 @@ public class Tarea {
     @Column(nullable = false)
     private Prioridad prioridad;
 
-    @OneToMany(mappedBy = "tarea", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "tarea", cascade = CascadeType.ALL, orphanRemoval=true)
     private List<Etiqueta> etiquetas=new ArrayList<>();
 
     @ManyToOne(fetch=FetchType.LAZY)
