@@ -26,8 +26,8 @@ COPY --from=build --chown=app:app /tmp/app.jar /app/app.jar
 
 USER app
 
-DB_PASSWORD=DshSGWA2dzenHhpA9AeFtnw1SKTJOd1h
+DB_PASSWORD=qdEdAbapPFGyF3TQQKTL91pzjbl6TCsZ
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-Xmx350m", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-Xmx350m", "-jar", "/app/app.jar"]git
